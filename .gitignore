@@ -222,3 +222,4 @@ __marimo__/
 *.npy
 result*.txt
 data/
+.DS_Store
