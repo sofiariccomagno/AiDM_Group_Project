@@ -19,7 +19,7 @@ n_movies = data[:, 1].max()
 
 # Convert to CSR format
 m = sparse.csr_matrix(
-    arg1 = (np.ones(len(data), dtype = np.int8), # Values (1s) that we'll put in the matrix
+    arg1 = (np.ones(len(data), dtype = np.uint8), # Values (1s) that we'll put in the matrix
             (data[:, 0] - 1, data[:, 1] - 1)), # Coordinates, where to put the 1's 
     shape = (n_users, n_movies))
 
