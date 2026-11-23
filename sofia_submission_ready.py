@@ -45,7 +45,7 @@ def min_hash(m, h, rng):
 
     # Create a random permutation for each signature
     for i in range(n_signature):
-        perm = rng.permutation(m.shape[1])
+        perm = rng.permutation(m.shape[1]).astype(np.uint16)
         # Get their signature value by taking the minimum
         signatures[i] = np.minimum.reduceat(perm[m.indices], m.indptr[:-1])
 
