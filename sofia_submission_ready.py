@@ -1,15 +1,33 @@
+# Usage:
+#     python sofia_submission_ready.py <seed>
+#
+# for example:
+#     python sofia_submission_ready.py 190811
+#
+# The seed is read positionally from the command line. If none is given,
+# it defaults to 190811.
+#
+# Expected folder structure, with the command run from the top directory:
+#
+#     <this directory>/
+#         sofia_submission_ready.py
+#         data/
+#             user_movie_rating.npy
+#
+# Output: result.txt, written to the directory the command is run from,
+# one pair per line as "u1,u2" with u1 < u2.
+# 
+# 
 # Imports
 import numpy as np 
 from scipy import sparse
 import sys
 
 # Set seed 
-######## To check, how do they pass seed argument when testing #########
 seed = int(sys.argv[1]) if len(sys.argv) > 1 else 190811 # assuming seed is passed as second command line argument, otherwise use default seed 
 rng = np.random.default_rng(seed)
 
 # Load full data
-######## To check, where does the program expect the data to be located #########
 data = np.load("data/user_movie_rating.npy")
 data = data[:, :2] # Remove movie ratings 
 
