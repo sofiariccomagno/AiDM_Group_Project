@@ -10,7 +10,7 @@
 # Expected folder structure, with the command run from the top directory:
 #
 #     <this directory>/
-#         sofia_submission_ready.py
+#         lsh.py
 #         data/
 #             user_movie_rating.npy
 #
