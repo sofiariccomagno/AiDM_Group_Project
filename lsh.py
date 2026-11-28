@@ -7,14 +7,14 @@
 # The seed is read positionally from the command line. If none is given,
 # it defaults to 190811.
 #
-# Expected folder structure, with the command run from the top directory:
+# Expected folder structure:
 #
 #     <this directory>/
 #         lsh.py
 #         data/
 #             user_movie_rating.npy
 #
-# Output: result.txt, written to the directory the command is run from,
+# Output: result.txt, written to the results folder,
 # one pair per line as "u1,u2" with u1 < u2.
 # 
 #
