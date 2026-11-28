@@ -18,11 +18,15 @@ import subprocess   # lets this script launch another program and wait for it
 import shutil       # file operations that behave the same on every OS
 import sys          # command line arguments, and the path to this Python
 import time         # for timing each run
+import os
 
+# Create a folder to write the results in 
+os.makedirs("results", exist_ok=True)
 
 # The seeds we all use, so the numbers are comparable between versions.
 SEEDS = [7, 130613, 190811, 260702, 134340]
 
+print("Test")
 
 # Which implementation to run is given on the command line, so this script
 # makes no assumption about whose version is being tested.
@@ -52,7 +56,7 @@ for seed in SEEDS:
     log = finished.stdout + finished.stderr + f"\nwall time: {elapsed:.1f} s\n"
     print(log, flush=True)
 
-    with open(f"run_{seed}.log", "w") as f:
+    with open(f"results/run_{seed}.log", "w") as f:
         f.write(log)
 
     # If the program crashed there is no result file to keep, so skip the
@@ -61,9 +65,8 @@ for seed in SEEDS:
         print(f"seed {seed} did not finish - see run_{seed}.log")
         continue
 
-    # Every run writes to the same result.txt, so this one has to be put
-    # aside before the next seed starts.
-    shutil.move("result.txt", f"result_{seed}.txt")
+    # Write to a result file with the seed name
+    shutil.move("result.txt", f"results/results_{seed}.txt")
 
 
 print("done. compare the 'Similar pairs' line across the run_*.log files")

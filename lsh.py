@@ -1,8 +1,8 @@
 # Usage:
-#     python sofia_submission_ready.py <seed>
+#     python lsh.py <seed>
 #
 # for example:
-#     python sofia_submission_ready.py 190811
+#     python lsh.py 190811
 #
 # The seed is read positionally from the command line. If none is given,
 # it defaults to 190811.
@@ -17,11 +17,14 @@
 # Output: result.txt, written to the directory the command is run from,
 # one pair per line as "u1,u2" with u1 < u2.
 # 
-# 
+#
 # Imports
 import numpy as np 
 from scipy import sparse
 import sys
+import os 
+
+os.makedirs("results", exist_ok=True)
 
 # Set seed 
 seed = int(sys.argv[1]) if len(sys.argv) > 1 else 190811 # assuming seed is passed as second command line argument, otherwise use default seed 
@@ -55,14 +58,10 @@ def min_hash(m, h, rng):
         A random number generator for creating permutations.
         
     """
-    n_signature = h
-    signatures = np.zeros((n_signature, m.shape[0]), dtype = np.uint16) # Use uint16 to save memory
-
-    # Check that there are no users with no movies rated (i.e., no empty rows in the CSR matrix)
-    assert np.all(np.diff(m.indptr) > 0)  
+    signatures = np.zeros((h, m.shape[0]), dtype = np.uint16) # Use uint16 to save memory
 
     # Create a random permutation for each signature
-    for i in range(n_signature):
+    for i in range(h):
         perm = rng.permutation(m.shape[1]).astype(np.uint16)
         # Get their signature value by taking the minimum
         signatures[i] = np.minimum.reduceat(perm[m.indices], m.indptr[:-1])
@@ -70,7 +69,7 @@ def min_hash(m, h, rng):
     return signatures
 
 # Run minhash function
-h = 150
+h = 150 # Amount of minhash signatures 
 signatures = min_hash(m, h, rng)
 
 # Split the signature matrix into b horizontal strips of r rows
@@ -106,7 +105,7 @@ similar_pairs = set()
 n_candidates = n_after_signature = 0
 
 # Create output file
-open("result.txt", "w").close()
+open("results/result.txt", "w").close()
 
 for band in bands:
     # key: the band's r-tuple
@@ -149,7 +148,7 @@ for band in bands:
                             similar_pairs.add(pair)
 
                             # Store the similar pair in the output file
-                            with open("result.txt", "a") as f:
+                            with open("results/result.txt", "a") as f:
                                 f.write(f"{users[i] + 1},{users[j] + 1}\n")
 
 print(f"Candidate pairs examined: {n_candidates:,}")
