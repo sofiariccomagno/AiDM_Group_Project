@@ -26,8 +26,6 @@ os.makedirs("results", exist_ok=True)
 # The seeds we all use, so the numbers are comparable between versions.
 SEEDS = [7, 130613, 190811, 260702, 134340]
 
-print("Test")
-
 # Which implementation to run is given on the command line, so this script
 # makes no assumption about whose version is being tested.
 if len(sys.argv) < 2:
