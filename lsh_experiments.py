@@ -1,13 +1,13 @@
 """
-run_seeds.py - runs an implementation across an agreed set of random seeds
+lsh_experiments.py - runs an implementation across an agreed set of random seeds
 and records what it produced, so we can compare our versions like for like.
 
 NOT part of the submission. Helper script only.
 
 Usage:
-    python run_seeds.py <implementation.py>
+    python lsh_experiments.py <implementation.py>
 
-For each seed it writes:
+For each seed it writes in the results folder:
     run_<seed>.log      whatever the program printed, plus how long it took
     result_<seed>.txt   that run's pairs, kept before the next run overwrites them
 
@@ -29,7 +29,7 @@ SEEDS = [7, 130613, 190811, 260702, 134340]
 # Which implementation to run is given on the command line, so this script
 # makes no assumption about whose version is being tested.
 if len(sys.argv) < 2:
-    print("usage: python run_seeds.py <implementation.py>")
+    print("usage: python lsh_experiments.py <implementation.py>")
     sys.exit(1)
 
 SCRIPT = sys.argv[1]
@@ -64,7 +64,7 @@ for seed in SEEDS:
         continue
 
     # Write to a result file with the seed name
-    shutil.move("result.txt", f"results/results_{seed}.txt")
+    shutil.move("results/result.txt", f"results/result_{seed}.txt")
 
 
 print("done. compare the 'Similar pairs' line across the run_*.log files")
